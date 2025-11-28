@@ -1,0 +1,55 @@
+Le MASTERMIND est un jeu de société où un joueur doit deviner un code secret 
+choisi par un arbitre. Le code est composé
+de quatre jetons de couleurs parmi six couleurs possibles, 
+placés dans un ordre donné. La même couleur peut être utilisée
+plusieurs fois. Le joueur doit deviner le code en faisant des propositions. 
+À chaque proposition, l’arbitre donne les
+informations suivantes :
+— Le nombre de pions de la bonne couleur et à la bonne position;
+— Le nombre de pions de la bonne couleur mais en mauvaise position.
+Ces nombres sont donnés sur le plateau de jeu par autant de fiches rouges et 
+blanches, respectivement. La manche se
+termine lorsque le joueur a découvert le code, ou lorsque le nombre maximal 
+de propositions est atteint (douze en tout sur
+le plateau de la figure 1). 
+L’arbitre et le joueur inversent alors leurs rôles.
+
+#On se propose d’implanter MASTERMIND en automatisant l’arbitre qui 
+choisit le code et donne les indices. On
+encodera les six couleurs par des entiers allant de 0 à 5.
+
+1. On s’intéresse dans un premier temps aux éléments du code qui sont à 
+la bonne position. Implantez une fonction
+nombrePositionsCorrectes qui prend en paramètres deux tableaux d’entiers de 
+même taille et renvoie le
+nombre de cases identiques, c’est à dire avec la même valeur 
+à la même position.
+
+2. On s’intéresse à présent aux éléments de la proposition du joueur qui 
+sont présents dans le code secret de l’arbitre
+mais pas forcément à la bonne position. Pour cela, on se servira de la 
+fonction mystère suivante :
+vector< int > mystère(vector< int > code);
+(a) Complétez les tests suivants et ajoutez un quatrième test :
+(b) Proposez une documentation pour cette fonction qui décrit 
+le plus précisément possible comment elle
+fonctionne.
+(c) Écrivez une fonction nombreValeursCorrectes qui prend en paramètres 
+deux tableaux d’entiers et
+renvoie le nombre d’éléments présents dans les deux tableaux, 
+correctement positionnés ou pas. La fonction
+nombreValeursCorrectes doit vérifier les tests suivants :
+Indice : On pourra utiliser par exemple la fonction mystère et 
+une fonction min que l’on considère déjà
+définie et qui renvoie le minimum entre deux entiers.
+
+3. Écrivez maintenant une instruction pour calculer le nombre de 
+valeurs correctes mal positionnées, et stocker le
+résultat dans une variable malPlaces :
+
+4. ♣Décrire informellement comment automatiser les propositions du 
+joueur pour trouver le code en cherchant à
+réduire le nombre de propositions.
+Indice : Considérez l’ensemble des propositions possibles et comment 
+réduire cet ensemble au fur et à mesure des
+indices de l’arbitre.
